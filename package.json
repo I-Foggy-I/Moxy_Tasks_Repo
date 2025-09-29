@@ -10,5 +10,8 @@
   "license": "ISC",
   "dependencies": {
     "cypress": "^15.2.0"
+  },
+  "devDependencies": {
+    "chai-json-schema": "^1.5.1"
   }
 }
