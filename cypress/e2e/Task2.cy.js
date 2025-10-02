@@ -81,27 +81,29 @@ describe("Request test", () => {
             let start = 0;
 
             //loop through all records of user list
-            for (let i = 0; i < data.length; i++) {
+            data.forEach((user) => {
+                cy.then(() => {
 
-                start = Date.now(); //time when request is sent
-                cy.log("Set start time: " + start);
+                    start = Date.now(); //time when request is sent
+                    cy.log("Set start time: " + start);
 
-                cy.request({
-                    method: "POST",
-                    url: "https://reqres.in/api/users",
-                    headers: {
-                        'x-api-key' : 'reqres-free-v1'
-                    },
-                    body: {
-                        name: data[i].name,
-                        job: data[i].job
-                    }
-                }).should((response) => {
-                    expect(response.status).to.eq(201); //HTTP response code - user created successfully
+                    cy.request({
+                        method: "POST",
+                        url: "https://reqres.in/api/users",
+                        headers: {
+                            'x-api-key' : 'reqres-free-v1'
+                        },
+                        body: {
+                            name: user.name,
+                            job: user.job
+                        }
+                    }).should((response) => {
+                        expect(response.status).to.eq(201); //HTTP response code - user created successfully
 
-                    expect(Date.now() - start).to.be.at.most(MAX_RESPONSE_TIME); // request duration should be less than or equal to defined response time
-                })
-            }
+                        expect(Date.now() - start).to.be.at.most(MAX_RESPONSE_TIME); // request duration should be less than or equal to defined response time
+                    })
+                });
+            });
         });
     });
 
