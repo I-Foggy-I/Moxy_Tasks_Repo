@@ -16,5 +16,7 @@
 // Import commands.js using ES2015 syntax:
 import './commands'
 
+import 'cypress-mochawesome-reporter/register';
+
 const chaiJsonSchema = require('chai-json-schema');
 chai.use(chaiJsonSchema);

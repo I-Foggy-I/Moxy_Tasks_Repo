@@ -10,6 +10,9 @@
   "license": "ISC",
   "devDependencies": {
     "chai-json-schema": "^1.5.1",
-    "cypress": "^15.3.0"
+    "cypress": "^15.3.0",
+    "cypress-mochawesome-reporter": "^4.0.2",
+    "mochawesome": "^7.1.4",
+    "mochawesome-report-generator": "^6.3.0"
   }
 }
